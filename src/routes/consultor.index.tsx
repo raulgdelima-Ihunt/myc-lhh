@@ -132,6 +132,7 @@ function ConsultorPage() {
                     <TableHead className="font-semibold">Referral</TableHead>
                     <TableHead className="font-semibold">Nome</TableHead>
                     <TableHead className="font-semibold">E-mail</TableHead>
+                    <TableHead className="font-semibold">Conector</TableHead>
                     <TableHead className="font-semibold">Status</TableHead>
                     <TableHead className="font-semibold">Total Indicações</TableHead>
                     <TableHead className="font-semibold">Última Indicação</TableHead>
@@ -151,6 +152,7 @@ function ConsultorPage() {
                         <TableCell className="text-[#666666]">
                           {c.email || <span className="text-sm italic text-gray-300">Sem e-mail</span>}
                         </TableCell>
+                        <TableCell className="text-[#666666]">{c.conectorNome || "—"}</TableCell>
                         <TableCell>
                           <span
                             className={`inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset ${statusMeta.badgeClass}`}

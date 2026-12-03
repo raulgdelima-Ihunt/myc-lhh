@@ -2,6 +2,19 @@ import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
 import { splitIndicacoes } from "@/lib/date-utils";
 
+/** Name of the connector assigned to a candidate (read-only display). */
+export const useCandidatoConector = (conectorId: string | null | undefined) => {
+  return useQuery({
+    queryKey: ["candidato-conector", conectorId],
+    enabled: Boolean(conectorId),
+    queryFn: async () => {
+      const { data, error } = await supabase.from("conectores").select("nome").eq("id", conectorId!).maybeSingle();
+      if (error) throw error;
+      return data?.nome ?? null;
+    },
+  });
+};
+
 export const useCandidato = (id: string) => {
   return useQuery({
     queryKey: ["candidato", id],

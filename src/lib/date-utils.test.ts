@@ -38,3 +38,18 @@ describe("date-utils", () => {
     expect(r.distribuidoEm).toBe("2026-01-05");
   });
 });
+
+import { candidateVisibleResultado } from "./date-utils";
+describe("candidateVisibleResultado", () => {
+  it("shows only whitelisted outcomes, any casing", () => {
+    expect(candidateVisibleResultado("Entrevista Gerada")).toBe("Entrevista Gerada");
+    expect(candidateVisibleResultado("Cv enviado")).toBe("Cv enviado");
+    expect(candidateVisibleResultado("CV ENVIADO")).toBe("CV ENVIADO");
+    expect(candidateVisibleResultado("Processo seletivo em andamento")).toBe("Processo seletivo em andamento");
+  });
+  it("hides internal values", () => {
+    for (const v of ["Aguardando Resposta", "Não indicado região", "Sem retorno", "Tentando contato", "", null]) {
+      expect(candidateVisibleResultado(v)).toBeNull();
+    }
+  });
+});

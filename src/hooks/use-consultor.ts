@@ -26,7 +26,7 @@ export const useConsultorCarteira = (enabled: boolean) => {
     queryFn: async () => {
       const { data: candidatos, error } = await supabase
         .from("candidatos")
-        .select("*")
+        .select("*, conector:conectores(nome)")
         .order("nome");
       if (error) throw error;
 
@@ -54,6 +54,7 @@ export const useConsultorCarteira = (enabled: boolean) => {
         const ultima = latestRealDate(own.map((i) => i.data_acao));
         return {
           ...candidato,
+          conectorNome: candidato.conector?.nome ?? null,
           totalIndicacoes: own.length,
           ultimaIndicacao: ultima,
         };

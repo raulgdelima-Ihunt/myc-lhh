@@ -59,6 +59,14 @@ export function isDistribuicao(row: { jobhunter?: string | null }): boolean {
   return normalizeText(row.jobhunter) === "distribuicao";
 }
 
+/** Resultado values a candidate may see on their own dashboard (normalized, case/accent-insensitive). */
+const CANDIDATE_VISIBLE_RESULTADOS = new Set(["entrevista gerada", "cv enviado", "processo seletivo em andamento"]);
+
+/** Returns the resultado to show the candidate, or null when it is an internal operational value. */
+export function candidateVisibleResultado(resultado: string | null | undefined): string | null {
+  return CANDIDATE_VISIBLE_RESULTADOS.has(normalizeText(resultado)) ? String(resultado).trim() : null;
+}
+
 export function isEntrevistaGerada(resultado: string | null | undefined): boolean {
   return normalizeText(resultado).includes("entrevista gerada");
 }

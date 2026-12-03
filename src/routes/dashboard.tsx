@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { DEFAULT_ACTION_DATE, formatDateBR, isEntrevistaGerada, isRealPastDate } from "@/lib/date-utils";
+import { DEFAULT_ACTION_DATE, candidateVisibleResultado, formatDateBR, isEntrevistaGerada, isRealPastDate, normalizeText } from "@/lib/date-utils";
 import { getStatusMeta, isStatusEncerrado } from "@/lib/candidato-status";
 
 function monthKey(date: string | null | undefined) {
@@ -375,17 +375,15 @@ function DashboardPage() {
                             </td>
 
                             <td className="px-6 py-4 text-right">
-                              {ind.resultado && !ind.resultado.toLowerCase().includes("sem retorno") ? (
+                              {candidateVisibleResultado(ind.resultado) ? (
                                 <span className={`inline-flex px-2 py-1 rounded-full text-xs font-medium ${
                                   isEntrevistaGerada(ind.resultado) ? "bg-[#4CAF50] text-white font-bold" :
-                                  ind.resultado.toLowerCase().includes("entrevista") ? "bg-green-100 text-[#4CAF50]" :
-                                  ind.resultado.toLowerCase().includes("cv enviado") ? "bg-purple-100 text-primary" :
-                                  (ind.resultado.toLowerCase().includes("não indicado") || ind.resultado.toLowerCase().includes("perfil não aderente")) ? "bg-gray-100 text-[#666666]" :
-                                  "bg-gray-100 text-[#333333]"
+                                  normalizeText(ind.resultado) === "cv enviado" ? "bg-purple-100 text-primary" :
+                                  "bg-green-100 text-[#4CAF50]"
                                 }`}>
-                                  {ind.resultado}
+                                  {candidateVisibleResultado(ind.resultado)}
                                 </span>
-                              ) : null}
+                              ) : <span className="text-[#666666]">—</span>}
                             </td>
 
                           </tr>

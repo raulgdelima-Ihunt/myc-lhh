@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate, useParams } from "@tanstack/react-router";
 import { AuthGuard } from "@/components/auth-guard";
-import { useCandidato, useCandidatoIndicacoes, useCandidatoDistribuicao } from "@/hooks/use-candidato-data";
+import { useCandidato, useCandidatoIndicacoes, useCandidatoDistribuicao, useCandidatoConector } from "@/hooks/use-candidato-data";
 import { getStatusMeta } from "@/lib/candidato-status";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -54,6 +54,7 @@ function ConsultorCandidatoDetail() {
   const { data: candidato, isLoading } = useCandidato(id);
   const { data: indicacoes, isLoading: isLoadingIndicacoes } = useCandidatoIndicacoes(id);
   const { data: distribuidoEm } = useCandidatoDistribuicao(id);
+  const { data: conectorNome } = useCandidatoConector(candidato?.conector_id);
   const queryClient = useQueryClient();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -139,6 +140,8 @@ function ConsultorCandidatoDetail() {
                 <Field label="Referral" value={candidato?.referral_id || "—"} />
                 <Field label="Nome" value={candidato?.nome || "—"} />
                 <Field label="Nome Completo" value={candidato?.nome_completo || "—"} />
+                <Field label="Consultor Responsável" value={candidato?.consultor_responsavel || "—"} />
+                <Field label="Conector Responsável" value={candidato?.conector_id ? (conectorNome || "—") : "não atribuído"} />
                 {candidateEditFields.map(([key, label]) => editing ? (
                   <label key={key} className={`space-y-1 text-sm font-medium text-foreground ${key === "observacao" ? "sm:col-span-3" : ""}`}>
                     <span>{label}</span>
