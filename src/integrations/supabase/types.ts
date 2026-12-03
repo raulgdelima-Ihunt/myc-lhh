@@ -67,6 +67,7 @@ export type Database = {
           ultimo_salario: string | null
           ultimo_segmento: string | null
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           carta_apresentacao?: string | null
@@ -190,6 +191,7 @@ export type Database = {
           nome: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string | null
@@ -228,6 +230,7 @@ export type Database = {
           vaga: string
           vaga_link: string | null
         }
+        ComputedFields: never
         Insert: {
           acao_tipo?: string | null
           candidato_id?: string | null
@@ -296,6 +299,7 @@ export type Database = {
           vaga: string | null
           vaga_link: string | null
         }
+        ComputedFields: never
         Insert: {
           acao_tipo?: string | null
           candidato_id?: string | null
@@ -346,6 +350,7 @@ export type Database = {
           observacoes: string | null
           titulo_vaga: string
         }
+        ComputedFields: never
         Insert: {
           candidato_id: string
           created_at?: string | null
@@ -382,6 +387,7 @@ export type Database = {
           role: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -403,10 +409,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      conector_candidato_ids: { Args: never; Returns: string[] }
-      current_conector_nome: { Args: never; Returns: string }
-      current_consultor_nome: { Args: never; Returns: string }
-      current_user_role: { Args: never; Returns: string }
+      conector_candidato_ids: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      current_conector_nome: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      current_consultor_nome: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      current_user_role: { Args: Record<PropertyKey, never>; Returns: string }
       get_consultor_info: {
         Args: { p_nome: string }
         Returns: {
